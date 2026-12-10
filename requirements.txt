@@ -1,0 +1,4 @@
+# 运行环境（Windows）
+# OpenCC 官方 Python 绑定；若安装失败，可改用 opencc-python-reimplemented
+OpenCC>=1.1.0
+Pillow>=10.0.0

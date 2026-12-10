@@ -1,0 +1,52 @@
+# 游戏本体与资源
+SEEACG Rance09_Chs/
+run/
+完整汉化补丁/
+*.ain
+*.ex
+*.fnl
+*.afa
+*.wai
+*.bgi
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+
+# 大文件/生成物
+release/backup/
+patch/original/
+work/*.fnl
+work/*.afa
+work/*.ain
+work/*.bin
+work/*.png
+work/*.jsonl
+work/msg1_plain.txt
+work/messages_decoded.json
+work/mem_corpus.json
+tools/_ref_*/
+tools/proof/
+tools/**/__pycache__/
+tools/**/*.dll
+tools/**/*.exe
+tools/**/*.ttf
+
+# 本地配置/日志/密钥
+.commandcode/
+proj_proof/config.yaml
+proj_proof/GalTransl.log
+proj_proof/transl_cache/
+proj_proof/gt_input/
+proj_proof/gt_output/
+*.log
+.env
+.env.*
+
+# 本地工作副本
+local/
+game/
+.venv/
+__pycache__/
+*.pyc

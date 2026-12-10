@@ -1,0 +1,8 @@
+{
+ "source": "Rance9Font.fnl",
+ "filesize": 276996222,
+ "sha256": "318f67366e16dfaa6251bb2c2d13a622e635040816a5af3b9bdae6463090918a",
+ "codes": 4175,
+ "streams": 324672,
+ "note": "codes/streams = 2026-09-11 基线(4172/324444) + 2026-12-10 补画 3 码位 x 76 面"
+}

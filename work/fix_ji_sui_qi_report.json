@@ -1,0 +1,23 @@
+{
+ "report": {
+  "0x8C7B": {
+   "target": "鸡",
+   "faces": 76,
+   "streams": 76
+  },
+  "0x8DCE": {
+   "target": "岁",
+   "faces": 76,
+   "streams": 76
+  },
+  "0xEE4C": {
+   "target": "琪",
+   "faces": 76,
+   "streams": 76
+  }
+ },
+ "sha_before": "91F60A2E59C5DBADB9A8F1DACE03E8B6694535EAE6723ECE93354C4C7E8F84D4",
+ "sha_after": "318F67366E16DFAA6251BB2C2D13A622E635040816A5AF3B9BDAE6463090918A",
+ "size_before": 276934361,
+ "size_after": 276996222
+}

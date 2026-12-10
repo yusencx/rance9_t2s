@@ -1,0 +1,651 @@
+{
+ "report": {
+  "喞": {
+   "code": "0x9A63",
+   "target": "唧",
+   "n": 559,
+   "faces": 76
+  },
+  "値": {
+   "code": "0x926C",
+   "target": "值",
+   "n": 159,
+   "faces": 76
+  },
+  "偸": {
+   "code": "0x98F7",
+   "target": "偷",
+   "n": 141,
+   "faces": 76
+  },
+  "頬": {
+   "code": "0x966A",
+   "target": "颊",
+   "n": 134,
+   "faces": 76
+  },
+  "髪": {
+   "code": "0x94AF",
+   "target": "发",
+   "n": 104,
+   "faces": 76
+  },
+  "呑": {
+   "code": "0x93DB",
+   "target": "吞",
+   "n": 101,
+   "faces": 76
+  },
+  "歴": {
+   "code": "0x97F0",
+   "target": "历",
+   "n": 83,
+   "faces": 76
+  },
+  "頼": {
+   "code": "0x978A",
+   "target": "赖",
+   "n": 68,
+   "faces": 76
+  },
+  "戦": {
+   "code": "0x90ED",
+   "target": "战",
+   "n": 64,
+   "faces": 76
+  },
+  "浄": {
+   "code": "0x8FF2",
+   "target": "净",
+   "n": 64,
+   "faces": 76
+  },
+  "隷": {
+   "code": "0x97EA",
+   "target": "隶",
+   "n": 55,
+   "faces": 76
+  },
+  "躱": {
+   "code": "0xE75D",
+   "target": "躲",
+   "n": 54,
+   "faces": 76
+  },
+  "縁": {
+   "code": "0x898F",
+   "target": "缘",
+   "n": 50,
+   "faces": 76
+  },
+  "様": {
+   "code": "0x976C",
+   "target": "样",
+   "n": 43,
+   "faces": 76
+  },
+  "唖": {
+   "code": "0x88A0",
+   "target": "哑",
+   "n": 38,
+   "faces": 76
+  },
+  "汚": {
+   "code": "0x8998",
+   "target": "污",
+   "n": 36,
+   "faces": 76
+  },
+  "朶": {
+   "code": "0x9E53",
+   "target": "朵",
+   "n": 32,
+   "faces": 76
+  },
+  "渉": {
+   "code": "0x8FC2",
+   "target": "涉",
+   "n": 29,
+   "faces": 76
+  },
+  "渇": {
+   "code": "0x8A89",
+   "target": "渴",
+   "n": 29,
+   "faces": 76
+  },
+  "搾": {
+   "code": "0x8DEF",
+   "target": "榨",
+   "n": 23,
+   "faces": 76
+  },
+  "焔": {
+   "code": "0x898B",
+   "target": "焰",
+   "n": 23,
+   "faces": 76
+  },
+  "寛": {
+   "code": "0x8AB0",
+   "target": "宽",
+   "n": 20,
+   "faces": 76
+  },
+  "痺": {
+   "code": "0xE183",
+   "target": "痹",
+   "n": 19,
+   "faces": 76
+  },
+  "戸": {
+   "code": "0x8CCB",
+   "target": "户",
+   "n": 19,
+   "faces": 76
+  },
+  "揺": {
+   "code": "0x9768",
+   "target": "摇",
+   "n": 14,
+   "faces": 76
+  },
+  "剣": {
+   "code": "0x8C95",
+   "target": "剑",
+   "n": 14,
+   "faces": 76
+  },
+  "掲": {
+   "code": "0x8C66",
+   "target": "揭",
+   "n": 14,
+   "faces": 76
+  },
+  "郷": {
+   "code": "0x8BBD",
+   "target": "乡",
+   "n": 14,
+   "faces": 76
+  },
+  "巻": {
+   "code": "0x8AAA",
+   "target": "卷",
+   "n": 14,
+   "faces": 76
+  },
+  "変": {
+   "code": "0x95CF",
+   "target": "变",
+   "n": 13,
+   "faces": 76
+  },
+  "妬": {
+   "code": "0x9369",
+   "target": "妒",
+   "n": 12,
+   "faces": 76
+  },
+  "巣": {
+   "code": "0x9183",
+   "target": "巢",
+   "n": 12,
+   "faces": 76
+  },
+  "険": {
+   "code": "0x8CAF",
+   "target": "险",
+   "n": 12,
+   "faces": 76
+  },
+  "黙": {
+   "code": "0x96D9",
+   "target": "默",
+   "n": 11,
+   "faces": 76
+  },
+  "処": {
+   "code": "0x8F88",
+   "target": "处",
+   "n": 10,
+   "faces": 76
+  },
+  "実": {
+   "code": "0x8EC0",
+   "target": "实",
+   "n": 10,
+   "faces": 76
+  },
+  "関": {
+   "code": "0x8AD6",
+   "target": "关",
+   "n": 10,
+   "faces": 76
+  },
+  "絵": {
+   "code": "0x8A47",
+   "target": "绘",
+   "n": 10,
+   "faces": 76
+  },
+  "満": {
+   "code": "0x969E",
+   "target": "满",
+   "n": 8,
+   "faces": 76
+  },
+  "抜": {
+   "code": "0x94B2",
+   "target": "拔",
+   "n": 8,
+   "faces": 76
+  },
+  "倶": {
+   "code": "0x8BE4",
+   "target": "俱",
+   "n": 8,
+   "faces": 76
+  },
+  "壊": {
+   "code": "0x89F3",
+   "target": "坏",
+   "n": 8,
+   "faces": 76
+  },
+  "悪": {
+   "code": "0x88AB",
+   "target": "恶",
+   "n": 8,
+   "faces": 76
+  },
+  "醤": {
+   "code": "0x8FDD",
+   "target": "酱",
+   "n": 7,
+   "faces": 76
+  },
+  "駆": {
+   "code": "0x8BEC",
+   "target": "驱",
+   "n": 7,
+   "faces": 76
+  },
+  "訳": {
+   "code": "0x96F3",
+   "target": "译",
+   "n": 6,
+   "faces": 76
+  },
+  "対": {
+   "code": "0x91CE",
+   "target": "对",
+   "n": 6,
+   "faces": 76
+  },
+  "掻": {
+   "code": "0x917E",
+   "target": "搔",
+   "n": 6,
+   "faces": 76
+  },
+  "粋": {
+   "code": "0x9088",
+   "target": "粹",
+   "n": 6,
+   "faces": 76
+  },
+  "覚": {
+   "code": "0x8A6F",
+   "target": "觉",
+   "n": 6,
+   "faces": 76
+  },
+  "囲": {
+   "code": "0x88CD",
+   "target": "围",
+   "n": 6,
+   "faces": 76
+  },
+  "喩": {
+   "code": "0x9A67",
+   "target": "喻",
+   "n": 5,
+   "faces": 76
+  },
+  "遅": {
+   "code": "0x9278",
+   "target": "迟",
+   "n": 5,
+   "faces": 76
+  },
+  "閙": {
+   "code": "0xE87E",
+   "target": "闹",
+   "n": 4,
+   "faces": 76
+  },
+  "砲": {
+   "code": "0x9643",
+   "target": "炮",
+   "n": 4,
+   "faces": 76
+  },
+  "伝": {
+   "code": "0x9360",
+   "target": "传",
+   "n": 4,
+   "faces": 76
+  },
+  "駄": {
+   "code": "0x91CA",
+   "target": "驮",
+   "n": 4,
+   "faces": 76
+  },
+  "続": {
+   "code": "0x91B1",
+   "target": "续",
+   "n": 4,
+   "faces": 76
+  },
+  "痩": {
+   "code": "0x9189",
+   "target": "瘦",
+   "n": 4,
+   "faces": 76
+  },
+  "姉": {
+   "code": "0x8E6F",
+   "target": "姐",
+   "n": 4,
+   "faces": 76
+  },
+  "娯": {
+   "code": "0x8CE2",
+   "target": "娱",
+   "n": 4,
+   "faces": 76
+  },
+  "仮": {
+   "code": "0x89BC",
+   "target": "假",
+   "n": 4,
+   "faces": 76
+  },
+  "鉄": {
+   "code": "0x9353",
+   "target": "铁",
+   "n": 3,
+   "faces": 76
+  },
+  "効": {
+   "code": "0x8CF8",
+   "target": "效",
+   "n": 3,
+   "faces": 76
+  },
+  "勲": {
+   "code": "0x8C4D",
+   "target": "勋",
+   "n": 3,
+   "faces": 76
+  },
+  "鼈": {
+   "code": "0xEA88",
+   "target": "鳖",
+   "n": 2,
+   "faces": 76
+  },
+  "劵": {
+   "code": "0x99A3",
+   "target": "券",
+   "n": 2,
+   "faces": 76
+  },
+  "隣": {
+   "code": "0x97D7",
+   "target": "邻",
+   "n": 2,
+   "faces": 76
+  },
+  "薬": {
+   "code": "0x96F2",
+   "target": "药",
+   "n": 2,
+   "faces": 76
+  },
+  "豊": {
+   "code": "0x964C",
+   "target": "丰",
+   "n": 2,
+   "faces": 76
+  },
+  "辺": {
+   "code": "0x95D3",
+   "target": "边",
+   "n": 2,
+   "faces": 76
+  },
+  "廃": {
+   "code": "0x9470",
+   "target": "废",
+   "n": 2,
+   "faces": 76
+  },
+  "読": {
+   "code": "0x93C7",
+   "target": "读",
+   "n": 2,
+   "faces": 76
+  },
+  "転": {
+   "code": "0x935D",
+   "target": "转",
+   "n": 2,
+   "faces": 76
+  },
+  "弾": {
+   "code": "0x9265",
+   "target": "弹",
+   "n": 2,
+   "faces": 76
+  },
+  "団": {
+   "code": "0x9263",
+   "target": "团",
+   "n": 2,
+   "faces": 76
+  },
+  "臓": {
+   "code": "0x919F",
+   "target": "脏",
+   "n": 2,
+   "faces": 76
+  },
+  "騒": {
+   "code": "0x919B",
+   "target": "骚",
+   "n": 2,
+   "faces": 76
+  },
+  "荘": {
+   "code": "0x9191",
+   "target": "庄",
+   "n": 2,
+   "faces": 76
+  },
+  "焼": {
+   "code": "0x8FC4",
+   "target": "烧",
+   "n": 2,
+   "faces": 76
+  },
+  "奨": {
+   "code": "0x8FA7",
+   "target": "奖",
+   "n": 2,
+   "faces": 76
+  },
+  "縦": {
+   "code": "0x8F63",
+   "target": "纵",
+   "n": 2,
+   "faces": 76
+  },
+  "獣": {
+   "code": "0x8F62",
+   "target": "兽",
+   "n": 2,
+   "faces": 76
+  },
+  "権": {
+   "code": "0x8CA0",
+   "target": "权",
+   "n": 2,
+   "faces": 76
+  },
+  "圏": {
+   "code": "0x8C97",
+   "target": "圈",
+   "n": 2,
+   "faces": 76
+  },
+  "継": {
+   "code": "0x8C70",
+   "target": "继",
+   "n": 2,
+   "faces": 76
+  },
+  "経": {
+   "code": "0x8C6F",
+   "target": "经",
+   "n": 2,
+   "faces": 76
+  },
+  "拠": {
+   "code": "0x8B92",
+   "target": "据",
+   "n": 2,
+   "faces": 76
+  },
+  "犠": {
+   "code": "0x8B5D",
+   "target": "牺",
+   "n": 2,
+   "faces": 76
+  },
+  "楽": {
+   "code": "0x8A79",
+   "target": "乐",
+   "n": 2,
+   "faces": 76
+  },
+  "穏": {
+   "code": "0x89B8",
+   "target": "稳",
+   "n": 2,
+   "faces": 76
+  },
+  "艶": {
+   "code": "0x8990",
+   "target": "艳",
+   "n": 2,
+   "faces": 76
+  },
+  "隠": {
+   "code": "0x8942",
+   "target": "隐",
+   "n": 2,
+   "faces": 76
+  },
+  "躙": {
+   "code": "0xE757",
+   "target": "躏",
+   "n": 1,
+   "faces": 76
+  },
+  "覊": {
+   "code": "0xE64A",
+   "target": "羁",
+   "n": 1,
+   "faces": 76
+  },
+  "齢": {
+   "code": "0x97EE",
+   "target": "龄",
+   "n": 1,
+   "faces": 76
+  },
+  "徴": {
+   "code": "0x92A5",
+   "target": "征",
+   "n": 1,
+   "faces": 76
+  }
+ },
+ "kept": [
+  [
+   24,
+   "0x8D9E",
+   "込",
+   "EXCLUDE"
+  ],
+  [
+   22,
+   "0x93E3",
+   "薙",
+   "EXCLUDE"
+  ],
+  [
+   16,
+   "0xE0E8",
+   "琲",
+   "EXCLUDE"
+  ],
+  [
+   13,
+   "0xE1A3",
+   "皀",
+   "EXCLUDE"
+  ],
+  [
+   12,
+   "0x96DF",
+   "戻",
+   "EXCLUDE"
+  ],
+  [
+   4,
+   "0x97C4",
+   "瞭",
+   "EXCLUDE"
+  ],
+  [
+   2,
+   "0x98A5",
+   "丼",
+   "EXCLUDE"
+  ],
+  [
+   2,
+   "0x93AD",
+   "働",
+   "EXCLUDE"
+  ],
+  [
+   2,
+   "0x91B5",
+   "揃",
+   "EXCLUDE"
+  ],
+  [
+   1,
+   "0xE5F9",
+   "襌",
+   "EXCLUDE"
+  ]
+ ],
+ "sha_before": "DA863687885953F0A8677DCDA788B662A86850441FEF45BE87DA0133E0BF9AAF",
+ "sha_after": "91F60A2E59C5DBADB9A8F1DACE03E8B6694535EAE6723ECE93354C4C7E8F84D4",
+ "streams": 7372
+}
