@@ -11,9 +11,9 @@ import os
 import sys
 
 EXPECTED = {
-    'Rance9.ain': (4199458, '43344023fea690fbe033d3c0b50777de0c21faaf74f33cc1b14d1acd21d15b7d'),
+    'Rance9.ain': (4199430, '9c1064f167e09ac9e5f0a2ecc92559ac0fbb5985b88185b38d5088d707692597'),
     'Rance9.ex': (146439, '395f756d967f223f282f74dd77bd5b06ae4f4076c98de7b2214a5d3f07e3ff68'),
-    'Rance9Font.fnl': (276996222, '318f67366e16dfaa6251bb2c2d13a622e635040816a5af3b9bdae6463090918a'),
+    'Rance9Font.fnl': (277014750, '25c94db220b79867d81e7c3713c06e11da87e736eb9985579dd38c814b47b0d1'),
 }
 ORIGINAL = {
     'Rance9.ain': 4171847,

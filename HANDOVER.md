@@ -9,15 +9,21 @@
 
 | 文件 | 大小 | sha256 |
 |---|---|---|
-| `Rance9.ain` | 4,199,458 B | `43344023fea690fbe033d3c0b50777de0c21faaf74f33cc1b14d1acd21d15b7d` |
+| `Rance9.ain` | 4,199,430 B | `9c1064f167e09ac9e5f0a2ecc92559ac0fbb5985b88185b38d5088d707692597` |
 | `Rance9.ex` | 146,439 B | `395f756d967f223f282f74dd77bd5b06ae4f4076c98de7b2214a5d3f07e3ff68` |
-| `Rance9Font.fnl` | 276,996,222 B | `318f67366e16dfaa6251bb2c2d13a622e635040816a5af3b9bdae6463090918a` |
+| `Rance9Font.fnl` | 277,014,750 B | `25c94db220b79867d81e7c3713c06e11da87e736eb9985579dd38c814b47b0d1` |
 
 2026-12-10 修正内容：
 
 1. `鶏`（0x8C7B）→ 鸡、`歳`（0x8DCE）→ 岁：补画字库字形（§6d）。
 2. 人名 `基露蒂` → `琪尔蒂`：MSG1 1756 处 + `NAME` 2 处 + `.ex` 15 处，共 1773 处等长替换。
 3. 新增/用到的码位：`0x8C7B→鸡`、`0x8DCE→岁`、`0xEE4C→琪`。
+
+2026-12-11 修正内容：
+
+1. `巴` → `吧` 298 处（句末/标点前 + `没事巴你`）。
+2. `黑/黒` → `嘿` 12 处（`耶黑黑`、`黑ーーー`、`黑休黑休`）。
+3. 新增替位码 `0xEA7C = 嘿`，补画 76 面。
 
 ## 2. 环境
 
@@ -66,6 +72,8 @@ python tools\check_env.py --project-root . --game-dir "%USERPROFILE%\Games\SEEAC
 | `tools/fnl/patch_ja_shinjitai.py` | 13 个日文新字体补画（2026-09-11） |
 | `tools/fnl/patch_variants.py` | 97 个日文异体字补画（2026-09-11） |
 | `tools/fnl/patch_ji_sui_qi.py` | 3 个漏网码位补画（2026-12-10） |
+| `tools/fix_bahei.py` | 巴→吧 / 黑→嘿 语气词修复（2026-12-11） |
+| `tools/fnl/patch_hei.py` | 补画 0xEA7C=嘿（2026-12-11） |
 | `tools/reclose.py` | 从部署文本统计目标字符集 |
 | `tools/slotmap_v2.py` | 无码字替位槽分配（三重校验） |
 | `tools/surgeon_writeback.py` / `surgeon_pass2.py` | MSG1 等长写回 |
@@ -97,6 +105,8 @@ python tools\check_env.py --project-root . --game-dir "%USERPROFILE%\Games\SEEAC
    python tools\releasechk.py
    ```
 5. 注意：`patch_*.py` 里有 `EXPECT_SHA` 输入校验。改前先备份；sha 不符会直接中止。
+   `fix_bahei.py` / `patch_hei.py` 是 2026-12-11 的增量补丁，输入分别指向 2026-12-10 版
+   `43344023…` / `318F6736…`；当前成品是 `9C1064F1…` / `25C94DB2…`，不要对当前成品重跑。
 
 ### B. 从零重建（需要额外数据）
 
@@ -129,9 +139,11 @@ python tools\releasechk.py
 关键预期值：
 
 - `Rance9.ain`：MSG1 条目 **180,053**；解压明文 **11,222,650 B**；`@8` = 明文长，`@12` = filelen-16。
-- 成品显示层：`基露蒂` 残留 **0**，`琪尔蒂` **1773**（MSG1 1756 + NAME 2 + ex 15）。
+- 成品显示层：`基露蒂` 残留 **0**，`琪尔蒂` **1773**（MSG1 1756 + NAME 2 + ex 15）；
+  语气词 `吧` **1090**、`嘿` **12**（旧 `巴` 1730、`黑` 298）。
 - `Rance9.ex`：明文 **1,879,408 B**；正文 15 处琪尔蒂。
-- `Rance9Font.fnl`：头 filesize 自洽；6 fonts / 76 faces；目标字形 IoU（face42）：鸡 0.884 / 岁 0.909 / 琪 0.904。
+- `Rance9Font.fnl`：头 filesize 自洽（277,014,750 B）；6 fonts / 76 faces；
+  目标字形 IoU（face42）：鸡 0.884 / 岁 0.909 / 琪 0.904；嘿 76 面均优于原字。
 
 ## 7. 已知坑（浓缩）
 
@@ -145,6 +157,8 @@ python tools\releasechk.py
 8. **人名核对 0 命中不能当 OK**：旧 `r10check.py` 就是这样放过 `基露蒂` 的。
 9. **OpenCC `t2s` 不转日文新字体**：`鶏/歳/闘/戻` 等需要显式补表；`闘/戻` 目前有意保留（只出现在日文语境）。
 10. **`坏→坯` 是 OpenCC 误报**，不是繁体残留。
+11. **原始文本的「黑」实际是日文新字体「黒」0x8D95**；「鸡巴」原始是「鶏巴」0x8C7B。
+    做上下文替换必须按**显示文本**判断，否则会漏掉黑→嘿、或误改鸡巴（§6e）。
 
 ## 8. 缺失文件怎么补
 

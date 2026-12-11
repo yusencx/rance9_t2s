@@ -3,16 +3,16 @@
   "route": "font-glyph-swap + text-rewrite",
   "files": {
     "Rance9.ain": {
-      "size": 4199458,
-      "sha256": "43344023fea690fbe033d3c0b50777de0c21faaf74f33cc1b14d1acd21d15b7d"
+      "size": 4199430,
+      "sha256": "9c1064f167e09ac9e5f0a2ecc92559ac0fbb5985b88185b38d5088d707692597"
     },
     "Rance9.ex": {
       "size": 146439,
       "sha256": "395f756d967f223f282f74dd77bd5b06ae4f4076c98de7b2214a5d3f07e3ff68"
     },
     "Rance9Font.fnl": {
-      "size": 276996222,
-      "sha256": "318f67366e16dfaa6251bb2c2d13a622e635040816a5af3b9bdae6463090918a"
+      "size": 277014750,
+      "sha256": "25c94db220b79867d81e7c3713c06e11da87e736eb9985579dd38c814b47b0d1"
     }
   },
   "backup": {
@@ -31,11 +31,11 @@
   },
   "font": {
     "source": "Rance9Font.fnl",
-    "filesize": 276996222,
-    "sha256": "318f67366e16dfaa6251bb2c2d13a622e635040816a5af3b9bdae6463090918a",
-    "codes": 4175,
-    "streams": 324672,
-    "note": "codes/streams = 2026-09-11 基线(4172/324444) + 2026-12-10 补画 3 码位 x 76 面"
+    "filesize": 277014750,
+    "sha256": "25c94db220b79867d81e7c3713c06e11da87e736eb9985579dd38c814b47b0d1",
+    "codes": 4176,
+    "streams": 324748,
+    "note": "codes/streams = 2026-09-11 基线(4172/324444) + 2026-12-10 补画 3 码位 x 76 面 + 2026-12-11 嘿(0xEA7C) x 76 面"
   },
   "changelog": [
     {
@@ -201,6 +201,28 @@
         "tool": "tools/fix_r10_name.py",
         "evidence": "work/r10_strings.txt: 琪尔蒂 x12 / 基露蒂 x0；旧 r10check.py 的 0 命中误判已修"
       }
+    },
+    {
+      "rev": "2026-12-11",
+      "reason": "玩家反馈：米拉库露第一个 H 等场景用「巴」代替「吧」、「黑(黒)」代替「嘿」",
+      "text_fix": {
+        "ba_to_ba": 298,
+        "hei_to_hei": 12,
+        "new_slot": {
+          "嘿": "0xEA7C"
+        },
+        "tool": "tools/fix_bahei.py",
+        "kept": "鸡巴/泥巴/嘴巴/尾巴/下巴/人名口吃 巴，巴顿；黑暗/黑军/黑发等"
+      },
+      "font_repaint": {
+        "codes": {
+          "0xEA7C": "嘿"
+        },
+        "faces_each": 76,
+        "streams_added": 76,
+        "tool": "tools/fnl/patch_hei.py"
+      },
+      "verified": "MSG1 差异 620 B 全在 310 处替换内，越界 0；MSG1 180053 条长度/槽位全等；嘿 0xEA7C 76 面 IoU 均优于原字"
     }
   ]
 }

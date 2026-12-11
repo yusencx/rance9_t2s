@@ -6,27 +6,29 @@
 把 `<GAME_DIR>`（2014 日版引擎 + 2016 哈尼喵拼字汉化）的游戏内对话从假繁中变成**标准简体中文、人名对齐 R10 官中**。
 **路线 = 字库换皮 + 文本等长重写（双管齐下，均已交付）**。成品 `release/` 已打包，run 副本实机验证通过。
 
-## 1. 成品与状态（2026-12-10 修订）
+## 1. 成品与状态（2026-12-11 修订）
 - **`release/`**（最终交付包）：
-  - `Rance9.ain` 4,199,458 B sha `43344023fea690fb…`；`Rance9.ex` 146,439 B sha `395f756d967f223f…`；
-    `Rance9Font.fnl` 276,996,222 B sha `318f67366e16dfaa…`（完整 sha 见 `release/manifest.json`）。
+  - `Rance9.ain` 4,199,430 B sha `9c1064f167e09ac9…`；`Rance9.ex` 146,439 B sha `395f756d967f223f…`；
+    `Rance9Font.fnl` 277,014,750 B sha `25c94db220b79867…`（完整 sha 见 `release/manifest.json`）。
   - `backup/*.orig` 为原版备份（与游戏原目录逐字节相同，sha 见 manifest.json）。
   - `README.md`（说明）+ `安装.bat` / `卸载.bat` + `manifest.json`。
   - 结构自洽：ain 头/段偏移与原版**完全相同**（`VERS/KEYC/CODE/FUNC/STRT/MSG1/MAIN/NAME` 逐段同位），
     MSG1 条目 180053；fnl 头 filesize 自洽、6 fonts / 76 faces。
-- `patch/fixed/{Rance9.ain,Rance9.ex,Rance9Font.fnl}` = `release/*` = `run/*`（2026-12-10 同步）；
-  fnl 4175 码 × 76 面（含本次补画 3 码）。
+- `patch/fixed/{Rance9.ain,Rance9.ex,Rance9Font.fnl}` = `release/*` = `run/*`（2026-12-11 同步）；
+  fnl 4176 码 × 76 面（含本次补画 4 码）。
 - `patch/original/{Rance9.ain,Rance9.ex,Rance9Font.fnl}`：原版备份（sha 见 manifest）。
 - 部署工具：`tools/fnl/patch_apply.py apply/rollback/verify [--game]`（默认只动 `run/`，`--game` 才动原目录）。
 - 交付脚本：`tools/package.py`（生成 release/）、`tools/releasechk.py`（发布包终检）。
 - 2026-12-10 修订工具：`tools/fnl/patch_ji_sui_qi.py`（字库 3 码位）、
   `tools/fix_r10_name.py`（ain/ex 人名）、`tools/sync_r10_name_maps.py`（同步映射/词典）。
+- 2026-12-11 修订工具：`tools/fix_bahei.py`（巴→吧 / 黑→嘿 文本）、
+  `tools/fnl/patch_hei.py`（字库 0xEA7C=嘿）。
 - **`run/` 现状（2026-12-10）**：三个补丁文件已同步为 release 版；但 `run/Data`、`run/DLL`
   是指向 `<GAME_DIR>` 的 **junction**，原游戏删除后已失效 →
   **run 目前不能直接启动**（缺 `DLL\DrawMovie3.dll` 等）。恢复原游戏目录后 junction 自动可用。
   诊断用的 `run/winmm.dll`/`winmm_orig.dll` 已改名为 `.filemon_bak`，正常游玩不应保留。
 
-## 1b. 最终管线（5 步，全部等长/可重复）
+## 1b. 最终管线（7 步，全部等长/可重复）
 1. `tools/reclose.py` → 由部署文本算出目标字符集 `work/text_chars.json` + 需替位字 `work/need_chars.json`。
 2. `tools/slotmap_v2.py` → 无码字分配替位槽 `work/simp_slot_map.json`（三重校验：文本零出现、
    非单字节半角假名区 `A0–DF`、与已用码无冲突；末尾硬校验保证全部 2 字节可解码）。
@@ -39,6 +41,8 @@
 6. （2026-12-10 补丁）`tools/fnl/patch_ji_sui_qi.py`（0x8C7B→鸡、0x8DCE→岁、0xEE4C→琪）
    + `tools/fix_r10_name.py`（基露蒂→琪尔蒂：MSG1 1756 + NAME 2 + ex 15）
    + `tools/package.py`（重建 release）。
+7. （2026-12-11 补丁）`tools/fix_bahei.py --apply`（巴→吧 298、黑/黒→嘿 12、新增槽 0xEA7C）
+   + `tools/fnl/patch_hei.py`（补画 0xEA7C=嘿）+ `tools/package.py`。
 
 ## 2. 路由判定 G1 = 路由B（位图字库，不走 GDI）
 - v2 探针（IAT hook CFA/TextOutA/GetTextExtentPoint32A，延迟线程 + 全模块扫描）在标题 + 开场对白
@@ -267,8 +271,30 @@
   全是日文，按 §8b 原则保留。最终 OpenCC 扫描剩 3 行 `坏→坯` 是 OpenCC 误报，不是残留。
 - **回滚**：`work/Rance9Font.prev_ji_sui_qi.fnl`（=318F 前的 91F60A2E）、
   `work/Rance9.ain.prev_r10name`、`work/Rance9.ex.prev_r10name`。
-- **产物 sha256**：ain `43344023FEA690FB…`、ex `395F756D967F223F…`、
+- **产物 sha256**（历史版本，已被 §6e 覆盖）：ain `43344023FEA690FB…`、ex `395F756D967F223F…`、
   fnl `318F67366E16DFAA…`（完整值见 `release/manifest.json`）。
+
+## 6e. 语气词 巴→吧 / 黑(黒)→嘿（2026-12-11，玩家反馈）
+- **症状**：米拉库露第一个 H 里用「巴」代替「吧」、「黑」代替「嘿」；要求顺带检查其他 H。
+- **根因**：原汉化把句末 `吧` 写成 `巴`（`吧` 当时无码），把 `嘿` 写成 `黑/黒`。
+  文本层实际码位：`巴`=0x9462、`黒`=0x8D95（显示层经 `char_map_v3` 映射成 `黑`），
+  所以**上下文判断必须用“显示文本”**，不能只看原始码位。
+- **修法**：`tools/fix_bahei.py` 等长替换：
+  - 巴→吧 **298 处**：句末/标点前 + 「巴你」（`没事巴你`→`没事吧你`）+ `看巴看巴`→`看吧看吧`。
+  - 黑/黒→嘿 **12 处**：`耶黑黑`、`黑ーーー`、`黑休黑休`（米拉库露 H 等 6 个场景/重复段）。
+  - 保留实词：`鸡巴`（原始是 `鶏巴`）、`泥巴`、`嘴巴`、`尾巴`、`下巴`、`阿米巴`；
+    保留人名口吃 `巴，巴顿`、`巴，巴修`、`巴，巴……`。
+  - 新增替位码 **0xEA7C = 嘿**（原字 `黥`；原版ain/成品ain/ex/NAME 均零占用）。
+- **字库**：`tools/fnl/patch_hei.py` 在成品 fnl 上补画 0xEA7C 的 76 面（append+重指向）。
+- **验证**：
+  - MSG1 180053 条长度/槽位全等；解压明文差异 **620 B = (298+12)×2**，全部落在替换处，越界 0。
+  - 显示层：`吧` 1090、`嘿` 12、`巴` 1730、`黑` 298、`黒` 0；
+    `鸡巴` 30 / `下巴` 22 / `嘴巴` 60 / `尾巴` 4 / `泥巴` 4 未变。
+  - 字库：76 面新记录重指向；旧区差异 0；新字形 vs SimHei(嘿) 逐面均优于原字（min 0.731 / avg 0.852）。
+- **回滚**：`work/Rance9.ain.prev_bahei`、`work/Rance9Font.prev_bahei.fnl`。
+- **注意**：`fix_bahei.py` 的 `EXPECT_SHA` 是 `43344023…`（2026-12-10 版），
+  `patch_hei.py` 是 `318F6736…`；当前成品为 `9C1064F1…` / `25C94DB2…`，**不要对当前成品重跑**。
+- **产物 sha256**：ain `9C1064F167E09AC9…`、fnl `25C94DB220B79867…`（完整值见 `release/manifest.json`）。
 
 ## 7. 参考项目当时怎么解同类问题（本项目取用）
 - yuri `winmm_translate6.cpp` + `make_runtime_mapping.py`：IAT 全模块扫描、整句优先三级映射、
@@ -321,6 +347,9 @@
     判据必须是「成品字形 vs SimHei(目标简体)」，不能只看「成品 ≠ 原版」。
 20. **人名核对不能把「0 命中」当 OK**：`r10check.py` 旧逻辑 `cnt or 'R10' not in note`
     放过了 `基露蒂`（R10 串里实际是 `琪尔蒂`）。0 命中必须显式标红/人工复核。
+21. **上下文替换要按“显示文本”判断，不能按原始码位**：文本里的「黑」实际存的是日文新字体
+    「黒」0x8D95（`char_map_v3` 才把它显示成「黑」）；「鸡巴」原始是「鶏巴」0x8C7B。
+    按原始码位做 黑→嘿、巴→吧 的白名单会漏掉/误伤。`tools/fix_bahei.py` 已统一先做显示映射。
 
 ## 8b. `.ex` 是第三个文本容器（2026-09-11 发现）
 - `Rance9.ex` = **查表置换 + zlib**（不是 LZSS！）：`HEAD(0) EXTF(8) nr_blocks@16 DATA(20) csize@24 usize@28`，
